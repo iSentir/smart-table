@@ -10,6 +10,7 @@ import { initTable } from './components/table.js';
 import { initPagination } from './components/pagination.js';
 import { initSorting } from './components/sorting.js';
 import { initFiltering } from './components/filtering.js';
+import { initSearching } from './components/searching.js';
 // @todo: подключение
 
 // Исходные данные используемые в render()
@@ -77,6 +78,9 @@ const applySorting = initSorting([
   sampleTable.header.elements.sortByDate,
   sampleTable.header.elements.sortByTotal,
 ]);
+
+const applySearching = initSearching('search');
+
 const applyFiltering = initFiltering(sampleTable.filter.elements, {
   // передаём элементы фильтра
   searchBySeller: indexes.sellers, // для элемента с именем searchBySeller устанавливаем массив продавцов
