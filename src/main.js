@@ -52,7 +52,7 @@ const sampleTable = initTable(
   {
     tableTemplate: 'table',
     rowTemplate: 'row',
-    before: ['header', 'filter'],
+    before: ['header', 'filter', 'search'],
     after: ['pagination'],
   },
   render
