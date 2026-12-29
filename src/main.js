@@ -79,7 +79,7 @@ const applySorting = initSorting([
   sampleTable.header.elements.sortByTotal,
 ]);
 
-const applySearching = initSearching('search');
+const applySearching = initSearching('search'); // передаём имя элемента поиска и массив возможных значений
 
 const applyFiltering = initFiltering(sampleTable.filter.elements, {
   // передаём элементы фильтра
