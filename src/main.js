@@ -25,6 +25,7 @@ function collectState() {
   const rowsPerPage = parseInt(state.rowsPerPage);
   const page = parseInt(state.page ?? 1);
 
+
   return {
     ...state,
     rowsPerPage,
@@ -79,7 +80,7 @@ const applySorting = initSorting([
   sampleTable.header.elements.sortByTotal,
 ]);
 
-const applySearching = initSearching('search'); // передаём имя элемента поиска и массив возможных значений
+const applySearching = initSearching('search');
 
 const applyFiltering = initFiltering(sampleTable.filter.elements, {
   // передаём элементы фильтра
