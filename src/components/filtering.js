@@ -49,6 +49,12 @@ export function initFiltering(elements, indexes) {
     if ('totalFrom' in filters || 'totalTo' in filters) {
       filters.total = [filters.totalFrom ?? '', filters.totalTo ?? ''];
     }
+
+    if (filters.searchBySeller) {
+      filters.seller = filters.searchBySeller;
+    }
+    delete filters.searchBySeller; // иначе селект молча пропустится, а seller не проверится
+
     // @todo: #4.5 — отфильтровать данные используя компаратор
     return data.filter((item) => compare(item, filters));
   };
