@@ -43,22 +43,12 @@ export function initFiltering(elements, indexes) {
       }
     }
 
-    const { rowsPerPage, page, sortByDate, sortByTotal, search, ...filters } =
-      state;
+    const { ...filters } = state;
 
     // Склеиваем границы суммы в один диапазон [от, до]
     if ('totalFrom' in filters || 'totalTo' in filters) {
       filters.total = [filters.totalFrom ?? '', filters.totalTo ?? ''];
     }
-    delete filters.totalFrom;
-    delete filters.totalTo;
-
-    // Приводим имя поля формы к полю данных
-    if (filters.searchBySeller) {
-      filters.seller = filters.searchBySeller;
-    }
-    delete filters.searchBySeller;
-console.log('filters:', filters);
     // @todo: #4.5 — отфильтровать данные используя компаратор
     return data.filter((item) => compare(item, filters));
   };
