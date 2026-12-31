@@ -25,7 +25,6 @@ function collectState() {
   const rowsPerPage = parseInt(state.rowsPerPage);
   const page = parseInt(state.page ?? 1);
 
-
   return {
     ...state,
     rowsPerPage,
@@ -40,6 +39,7 @@ function collectState() {
 function render(action) {
   let state = collectState(); // состояние полей из таблицы
   let result = [...data]; // копируем для последующего изменения
+
   // @todo: использование
 
   result = applySearching(result, state, action);
@@ -60,6 +60,16 @@ const sampleTable = initTable(
 );
 
 // @todo: инициализация
+const applySearching = initSearching('search');
+const applyFiltering = initFiltering(sampleTable.filter.elements, {
+  // передаём элементы фильтра
+  searchBySeller: indexes.sellers, // для элемента с именем searchBySeller устанавливаем массив продавцов
+});
+const applySorting = initSorting([
+  // Нам нужно передать сюда массив элементов, которые вызывают сортировку, чтобы изменять их визуальное представление
+  sampleTable.header.elements.sortByDate,
+  sampleTable.header.elements.sortByTotal,
+]);
 
 const applyPagination = initPagination(
   sampleTable.pagination.elements, // передаём сюда элементы пагинации, найденные в шаблоне
@@ -73,19 +83,6 @@ const applyPagination = initPagination(
     return el;
   }
 );
-
-const applySorting = initSorting([
-  // Нам нужно передать сюда массив элементов, которые вызывают сортировку, чтобы изменять их визуальное представление
-  sampleTable.header.elements.sortByDate,
-  sampleTable.header.elements.sortByTotal,
-]);
-
-const applySearching = initSearching('search');
-
-const applyFiltering = initFiltering(sampleTable.filter.elements, {
-  // передаём элементы фильтра
-  searchBySeller: indexes.sellers, // для элемента с именем searchBySeller устанавливаем массив продавцов
-});
 
 const appRoot = document.querySelector('#app');
 appRoot.appendChild(sampleTable.container);

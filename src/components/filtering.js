@@ -5,6 +5,7 @@ const compare = createComparison(defaultRules);
 
 export function initFiltering(elements, indexes) {
   // @todo: #4.1 — заполнить выпадающие списки опциями
+
   Object.keys(indexes) // Получаем ключи из объекта
     .forEach((elementName) => {
       // Перебираем по именам
@@ -12,9 +13,12 @@ export function initFiltering(elements, indexes) {
         // в каждый элемент добавляем опции
         ...Object.values(indexes[elementName]) // формируем массив имён, значений опций
           .map((name) => {
+            console.log(name, '--------name');
+
             // используйте name как значение и текстовое содержимое
             // @todo: создать и вернуть тег опции
             const option = document.createElement('option');
+
             option.value = name;
             option.textContent = name;
 
@@ -28,6 +32,7 @@ export function initFiltering(elements, indexes) {
     if (action?.name === 'clear') {
       const parentAction = action.parentElement;
       const input = parentAction.querySelector('input');
+
       if (input) {
         input.value = '';
       }
